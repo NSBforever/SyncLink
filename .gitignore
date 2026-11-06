@@ -1,0 +1,25 @@
+# Python virtual environment (recreated by start.bat on first run)
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test / tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Design-skill working output (screenshots, reports)
+.taste-skill/
+
+# Runtime data lives in %LOCALAPPDATA%\SyncLink, never in the repo, but ignore it if it ever appears here
+state.json
+state.corrupt-*.json
+synclink.log*
+
+# Editor / OS cruft
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.swp

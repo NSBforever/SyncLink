@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncLink</title>
+  <meta name="description" content="One clipboard. Two worlds.">
+  <link rel="icon" href="/static/favicon.png">
+  <link rel="preload" href="/static/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/desktop.css">
+  <script type="module" src="/static/desktop.js"></script>
+</head>
+<body class="desk">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12 7.4-.9 11.1-4.6 12-12z"/></symbol>
+    <symbol id="cross" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7"/><path d="M13 0v26M0 13h26"/></symbol>
+  </svg>
+  <svg class="cross tl" aria-hidden="true"><use href="#cross"/></svg>
+  <svg class="cross tr" aria-hidden="true"><use href="#cross"/></svg>
+
+  <header class="topbar">
+    <a class="brand" href="#overview">
+      <img src="/static/icon-180.png" alt="">
+      <span class="brand-name">SYNCLINK</span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#settings" data-view="settings">Settings</a>
+    </nav>
+    <span class="pill" id="top-status" role="status"><span class="dot"></span><span>Connecting</span></span>
+  </header>
+
+  <main class="page">
+    <!-- ============================================================ overview -->
+    <section id="view-overview" aria-labelledby="greeting">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="tagpill">Local</span></p>
+          <h1 class="display headline" id="greeting">Connecting…</h1>
+          <p class="lede" id="finding">&nbsp;</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-liquid" id="pair-another" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Pair another phone
+          </button>
+          <button class="btn btn-chrome" id="pair-cancel" hidden>Back to my phone</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <svg class="spark stage-spark-a" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark lav stage-spark-b" aria-hidden="true"><use href="#spark"/></svg>
+        <div class="checker stage-checker" aria-hidden="true"></div>
+        <div class="side-tag" aria-hidden="true">Local network · No cloud · No account</div>
+
+        <section class="screen link-screen" aria-labelledby="link-h">
+          <header class="screen-head">
+            <h2 class="label" id="link-h">Connection</h2>
+            <div class="head-right">
+              <div class="seg" id="dev-tabs" role="tablist" aria-label="Paired phones" hidden></div>
+              <span class="label num" id="link-meta"></span>
+              <button class="btn btn-ghost btn-sm btn-danger" id="disconnect" hidden>Disconnect</button>
+            </div>
+          </header>
+          <div class="link-body" id="link-body"><div class="skeleton"><i></i><i></i><i></i></div></div>
+          <dl class="facts" id="facts" hidden>
+            <div><dt class="label" id="f-connected-label">Connected for</dt><dd class="num" id="f-connected"></dd></div>
+            <div><dt class="label">Last sync</dt><dd class="num" id="f-sync">—</dd></div>
+            <div><dt class="label">Paired</dt><dd class="num" id="f-paired">—</dd></div>
+            <div><dt class="label">Shortcut key</dt><dd id="f-shortcut">—</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="row">
+        <section class="card recent" aria-labelledby="recent-h">
+          <header class="card-head">
+            <h2 class="card-title" id="recent-h">Recent</h2>
+            <button class="btn btn-chrome btn-sm" id="clear">Clear</button>
+          </header>
+          <ol class="acts" id="acts"></ol>
+          <p class="empty" id="acts-empty">Nothing yet. Copy something on this PC and it shows here.</p>
+          <div class="card-foot" hidden><button class="btn btn-text" id="more"></button></div>
+        </section>
+
+        <section class="card this-pc" aria-labelledby="pc-h">
+          <header class="card-head"><h2 class="card-title" id="pc-h">This PC</h2><a class="btn btn-text" href="#settings">Change</a></header>
+          <dl class="kv" id="pc-facts"></dl>
+          <div class="card-foot" id="push-foot" hidden><button class="btn btn-liquid btn-sm" id="push">Send clipboard now</button></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================ settings -->
+    <section id="view-settings" aria-labelledby="settings-h" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 class="display headline" id="settings-h">Settings</h1>
+          <p class="lede">Every change saves itself.</p>
+        </div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Sync</h2><p>What leaves this PC on its own.</p></div>
+        <div class="card set-panel">
+          <label class="set-row"><span><b>Send Windows copies automatically</b> <span class="saved" data-saved="auto_sync">Saved</span><small>Off: nothing is read from the clipboard until you press Send clipboard now.</small></span><span class="switch"><input type="checkbox" data-setting="auto_sync"><span></span></span></label>
+          <label class="set-row"><span><b>Images</b> <span class="saved" data-saved="images">Saved</span><small>PNG, JPEG, GIF and WebP up to 20 MB, both ways.</small></span><span class="switch"><input type="checkbox" data-setting="images"><span></span></span></label>
+        </div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Privacy</h2><p>Copies stay on your network and in memory. Nothing is written to disk.</p></div>
+        <div class="card set-panel">
+          <label class="set-row"><span><b>Show previews</b> <span class="saved" data-saved="previews">Saved</span><small>A short snippet of each copy in Recent.</small></span><span class="switch"><input type="checkbox" data-setting="previews"><span></span></span></label>
+          <div class="set-row"><span><b>Clear activity</b><small>Empties Recent and forgets what SyncLink is holding. Your clipboard is not touched.</small></span><button class="btn btn-chrome btn-sm" id="set-clear">Clear</button></div>
+        </div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Startup</h2><p>SyncLink runs in the background with a tray icon. Start, Stop and Restart are on its menu.</p></div>
+        <div class="card set-panel">
+          <label class="set-row"><span><b>Start when you sign in to Windows</b> <span class="saved" data-saved="start_with_windows">Saved</span><small>For your user only. No administrator rights needed.</small></span><span class="switch"><input type="checkbox" data-setting="start_with_windows"><span></span></span></label>
+        </div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Paired phones</h2><p>Removing one ends its pairing and its Shortcut key.</p></div>
+        <div class="card set-panel"><ul class="set-devices" id="set-devices"></ul></div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Connection</h2><p>How your phone reaches this PC.</p></div>
+        <div class="card set-panel"><dl class="kv" id="set-info"></dl></div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-label"><h2>Disconnect everything</h2><p>Every phone will need to scan a new code to pair again.</p></div>
+        <div class="card set-panel"><div class="set-row"><span><b>Unpair all phones</b><small>Revokes every pairing and every Shortcut key.</small></span><button class="btn btn-chrome btn-sm btn-danger" id="revoke-all">Disconnect all</button></div></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="label">SL-2000 · Clipboard data stays on this network · Nothing is stored on disk</span>
+      <span class="label foot-load">Syncing the future <span class="mini-seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SyncLink">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#EAEFF4">
+  <meta name="format-detection" content="telephone=no">
+  <title>SyncLink</title>
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="icon" href="/static/favicon.png">
+  <link rel="preload" href="/static/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/phone.css">
+  <script type="module" src="/static/phone.js"></script>
+</head>
+<body class="phone">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.9 7.4 4.6 11.1 12 12-7.4.9-11.1 4.6-12 12-.9-7.4-4.6-11.1-12-12 7.4-.9 11.1-4.6 12-12z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <span class="brand">
+      <img src="/static/icon-180.png" alt="">
+      <span class="brand-name">SYNCLINK</span>
+    </span>
+    <span class="pill" id="status" role="status"><span class="dot"></span><span>Connecting</span></span>
+  </header>
+
+  <main class="shell">
+    <svg class="spark lav title-spark" aria-hidden="true"><use href="#spark"/></svg>
+    <h1 class="display p-title" id="title">Connecting…</h1>
+    <section id="v-loading" aria-label="Connecting"></section>
+
+    <!-- pairing confirmation -->
+    <section id="v-pair" aria-labelledby="title" hidden>
+      <p class="lede">Only pair with a PC you own. Everything stays on your Wi-Fi: no cloud, no account.</p>
+      <article class="screen p-card">
+        <div class="kv-row"><span class="label">Windows PC</span><b id="pair-pc2">—</b></div>
+        <label class="field" id="pair-name-field">
+          <span class="label" data-android="Name this phone">Name this iPhone</span>
+          <input id="pair-name" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="iPhone">
+        </label>
+        <button class="btn btn-liquid btn-lg btn-block" id="pair-go" data-android="Pair this phone">Pair this iPhone</button>
+      </article>
+    </section>
+
+    <!-- not paired / unreachable -->
+    <section id="v-unpaired" aria-labelledby="title" hidden>
+      <p class="lede" id="unpaired-msg" data-android="This phone isn't paired with a PC yet.">This iPhone isn't paired with a PC yet.</p>
+      <div class="card p-card">
+        <ol class="steps">
+          <li>Open SyncLink on your PC.</li>
+          <li data-android="Scan its code with your camera or Google Lens.">Scan its code with the iPhone Camera.</li>
+          <li data-android="Tap Pair this phone.">Tap Pair this iPhone.</li>
+        </ol>
+      </div>
+      <a class="btn btn-chrome btn-block" id="to-desk" href="/desktop" hidden>Open the PC dashboard</a>
+    </section>
+
+    <!-- main app -->
+    <section id="v-app" aria-labelledby="title" hidden>
+      <p class="lede num" id="app-sync">Waiting for the first copy</p>
+
+      <article class="screen p-card" id="clip-card" aria-labelledby="clip-src">
+        <header class="p-head">
+          <h2 class="label" id="clip-src">From your PC</h2>
+          <span class="label num" id="clip-meta"></span>
+        </header>
+        <div class="clip-body" id="clip-body"></div>
+        <button class="btn btn-liquid btn-lg btn-block" id="copy" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2"/></svg>
+          <span id="copy-label" data-android="Copy to phone">Copy to iPhone</span>
+        </button>
+        <p class="fine hint" id="copy-hint">Copy something on your PC. It shows here while this page is open.</p>
+      </article>
+
+      <section class="card p-card" aria-labelledby="send-h">
+        <header class="p-head"><h2 class="card-title" id="send-h">Send to your PC</h2><span class="label">Then Ctrl+V</span></header>
+        <button class="btn btn-liquid btn-lg btn-block paste-btn" id="paste-btn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3.5h6v1M9.5 11h5M9.5 15h5"/></svg>Paste from clipboard
+        </button>
+        <p class="fine paste-tip" id="paste-tip" hidden></p>
+        <div class="paste" id="paste" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Paste or type text to send to your PC" data-ph="Touch and hold here, then tap Paste. It sends straight away."></div>
+        <div class="two">
+          <button class="btn btn-chrome btn-lg" id="send" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>Send text
+          </button>
+          <label class="btn btn-chrome btn-lg" id="photo-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>Send photo
+            <input type="file" accept="image/*" id="photo" class="sr-only">
+          </label>
+        </div>
+      </section>
+
+      <details class="card p-card more">
+        <summary><span><b>One-tap Shortcuts</b><small>Send or fetch without opening this page</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="more-body">
+          <p data-only="ios">Apple Shortcuts can send your iPhone clipboard to your PC, or put the PC's clipboard on your iPhone, from the Home Screen, the Action Button or Back Tap (Settings, Accessibility, Touch, Back Tap).</p>
+          <p data-only="android">The free HTTP Shortcuts app (Play Store or F-Droid) can send your clipboard to your PC, or put the PC's clipboard on your phone, from a home-screen button or a Quick Settings tile.</p>
+          <button class="btn btn-chrome btn-block" id="mk-short">Create Shortcut key</button>
+          <dl class="keys" id="short-out" hidden></dl>
+          <ol class="recipe" data-only="ios">
+            <li><b>Send to PC:</b> Get Clipboard, then Get Contents of URL (Send URL, method POST, the header above, Request Body: File = Clipboard).</li>
+            <li><b>Get from PC:</b> Get Contents of URL (Get URL, the header above), then Copy to Clipboard.</li>
+          </ol>
+          <ol class="recipe" data-only="android">
+            <li><b>Send to PC:</b> new Regular Shortcut, method POST, URL = Send URL, header from above, Request Body: Custom Text containing a Clipboard Content variable, Content Type text/plain.</li>
+            <li><b>Get from PC:</b> new Regular Shortcut, method GET, URL = Get URL, header from above. Under Scripting, Run after execution: <span class="mono-inline">copyToClipboard(response.body);</span></li>
+            <li>Long-press each one, then Place on Home Screen; or add them under Settings, Quick Settings Tiles.</li>
+          </ol>
+          <p class="fine">Step by step: shortcuts/README.md in the SyncLink folder. A shortcut runs when you trigger it; neither iOS nor Android lets anything watch the clipboard in the background.</p>
+        </div>
+      </details>
+
+      <section class="card p-card" aria-labelledby="recent-h">
+        <header class="p-head"><h2 class="card-title" id="recent-h">Recent</h2><span class="label num" id="hist-n"></span></header>
+        <ol class="acts" id="acts"></ol>
+        <p class="empty" id="acts-empty">Nothing yet.</p>
+      </section>
+
+      <footer class="foot">
+        <button class="btn btn-chrome btn-lg btn-block" id="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>Add to Home Screen
+        </button>
+        <button class="btn btn-text btn-danger btn-block" id="disconnect" data-android="Disconnect this phone">Disconnect this iPhone</button>
+        <div class="barcode" aria-hidden="true"></div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="sheet-bg" id="home-sheet" hidden>
+    <div class="card dialog" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <h2 class="card-title" id="home-title">Add to Home Screen</h2>
+      <ol class="recipe" data-only="ios">
+        <li>Tap Share in Safari's toolbar.</li>
+        <li>Choose Add to Home Screen, then Add.</li>
+        <li>Open SyncLink from your Home Screen within 10 minutes to link it.</li>
+      </ol>
+      <ol class="recipe" data-only="android">
+        <li>Tap Chrome's ⋮ menu.</li>
+        <li>Choose Add to Home screen, then Add.</li>
+        <li>Open SyncLink from your home screen within 10 minutes.</li>
+      </ol>
+      <p class="fine">It opens full screen and stays paired.</p>
+      <button class="btn btn-liquid btn-lg btn-block" id="home-done">Done</button>
+    </div>
+  </div>
+</body>
+</html>
