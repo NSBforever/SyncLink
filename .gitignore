@@ -23,3 +23,6 @@ synclink.log*
 Thumbs.db
 desktop.ini
 *.swp
+
+# Headless-browser profiles used to render README assets
+docs/readme/edge-*/
